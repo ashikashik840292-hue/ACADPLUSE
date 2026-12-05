@@ -1,0 +1,2874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AcadPulse — NEET & College 1-4-7 Study, Revision & Analysis Hub</title>
+  <!-- Browser Tab Favicon (Custom SVG Logo) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M12 34h10l5-14 10 26 6-14h9' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    /* =========================================================
+       1. DESIGN TOKENS & THEME VARIABLES (LIGHT & DARK MODE)
+       ========================================================= */
+    :root {
+      --bg-page: #f3f5fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-input: #ffffff;
+      --bg-pill: #eef2f7;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-soft: #94a3b8;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+      --teal: #0d9488;
+      --teal-hover: #0f766e;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.12);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.18);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    html.dark {
+      --bg-page: #080c14;
+      --bg-card: #0e1422;
+      --bg-subtle: #141c2e;
+      --bg-input: #0b101c;
+      --bg-pill: #182236;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-soft: #64748b;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.18);
+      --teal: #14b8a6;
+      --teal-hover: #2dd4bf;
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.15);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
+    }
+
+    /* =========================================================
+       2. BASE RESET & TYPOGRAPHY
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    input, select {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.55rem 0.75rem;
+      font-size: 0.82rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+    }
+    .due-pulse { animation: pulseGlow 2.4s infinite; }
+
+    /* =========================================================
+       3. HEADER & DUAL DOMAIN SWITCHER
+       ========================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4f46e5, #0d9488);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .brand-tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Primary Switcher: (A) NEET vs (B) COLLEGE */
+    .domain-switcher {
+      display: flex;
+      background: var(--bg-pill);
+      padding: 4px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .domain-btn {
+      padding: 0.5rem 1.1rem;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.18s ease;
+    }
+
+    .domain-btn:hover { color: var(--text-main); }
+
+    .domain-btn.active-neet {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .domain-btn.active-college {
+      background: var(--teal);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.4rem 0.65rem;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      color: #d97706;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    html.dark .streak-pill { color: #fbbf24; }
+
+    .icon-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover { background: var(--border); }
+
+    .badge-count {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Sub-navigation Strip */
+    .sub-nav-bar {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+    }
+
+    .sub-nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.5rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      overflow-x: auto;
+    }
+
+    .sub-pills-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .sub-pill {
+      padding: 0.42rem 0.85rem;
+      border-radius: 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+
+    .sub-pill:hover {
+      border-color: var(--primary);
+      color: var(--text-main);
+    }
+
+    .sub-pill.active-neet {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .sub-pill.active-college {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    .sub-pill-count {
+      font-size: 0.66rem;
+      padding: 0.05rem 0.4rem;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+    }
+
+    .sub-pill.active-neet .sub-pill-count,
+    .sub-pill.active-college .sub-pill-count {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    /* =========================================================
+       4. POPOVER DROPDOWNS & MODALS
+       ========================================================= */
+    .rel-wrap { position: relative; }
+
+    .popover-box {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 310px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      z-index: 60;
+      overflow: hidden;
+    }
+
+    .popover-head {
+      padding: 0.8rem 1rem;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .popover-body {
+      padding: 0.5rem;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .menu-item-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      transition: background 0.15s ease;
+    }
+
+    .menu-item-btn:hover { background: var(--bg-pill); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      max-width: 430px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* =========================================================
+       5. MAIN LAYOUT & TELEMETRY KPI STRIP
+       ========================================================= */
+    .main-container {
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 500px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .kpi-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 0.15rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .kpi-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* Alert Banner */
+    .due-banner {
+      border-radius: var(--radius-lg);
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* =========================================================
+       6. CALENDAR STRIP & MONTH MATRIX
+       ========================================================= */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .cal-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-soft {
+      padding: 0.45rem 0.75rem;
+      border-radius: 10px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .btn-soft:hover { border-color: var(--primary); }
+
+    .btn-primary {
+      padding: 0.5rem 0.95rem;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-amber {
+      padding: 0.48rem 0.9rem;
+      border-radius: 11px;
+      background: #d97706;
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .btn-emerald {
+      padding: 0.42rem 0.75rem;
+      border-radius: 10px;
+      background: #059669;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-pill);
+      padding: 3px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      padding: 0.32rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .seg-btn.active {
+      background: var(--bg-card);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .seven-day-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.5rem;
+    }
+
+    .day-pill-btn {
+      padding: 0.65rem 0.35rem;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      transition: all 0.15s ease;
+    }
+
+    .day-pill-btn:hover { border-color: var(--primary); }
+
+    .day-pill-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 15px rgba(79, 70, 229, 0.28);
+    }
+
+    .month-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-bottom: 0.4rem;
+    }
+
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.4rem;
+    }
+
+    .month-cell {
+      min-height: 52px;
+      padding: 0.45rem 0.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .month-cell.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .month-cell.muted { opacity: 0.35; }
+
+    /* Analysis Cards */
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.65rem;
+      padding-top: 0.85rem;
+      margin-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .analysis-card {
+      padding: 0.75rem;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    /* =========================================================
+       7. TWO-COLUMN PLANNER WORKSPACE
+       ========================================================= */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--emerald));
+      transition: width 0.3s ease;
+    }
+
+    .task-form-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin: 1rem 0;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .flex-1 { flex: 1; min-width: 180px; }
+
+    /* Task Cards */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .task-item {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .task-item:hover { border-color: var(--primary); }
+    .task-item.completed { opacity: 0.62; background: var(--bg-subtle); }
+    .task-item.completed .task-title { text-decoration: line-through; color: var(--text-muted); }
+
+    .task-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .task-checkbox {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .tag-pill {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    /* Subject Color Badges */
+    .sub-blue { background: rgba(59, 130, 246, 0.12); color: #2563eb; border-color: rgba(59, 130, 246, 0.3); }
+    .sub-purple { background: rgba(168, 85, 247, 0.12); color: #7c3aed; border-color: rgba(168, 85, 247, 0.3); }
+    .sub-emerald { background: rgba(16, 185, 129, 0.12); color: #059669; border-color: rgba(16, 185, 129, 0.3); }
+    .sub-rose { background: rgba(244, 63, 94, 0.12); color: #e11d48; border-color: rgba(244, 63, 94, 0.3); }
+    .sub-indigo { background: rgba(99, 102, 241, 0.12); color: #4f46e5; border-color: rgba(99, 102, 241, 0.3); }
+    .sub-cyan { background: rgba(6, 182, 212, 0.12); color: #0891b2; border-color: rgba(6, 182, 212, 0.3); }
+    .sub-teal { background: rgba(20, 184, 166, 0.12); color: #0d9488; border-color: rgba(20, 184, 166, 0.3); }
+    .sub-orange { background: rgba(249, 115, 22, 0.12); color: #ea580c; border-color: rgba(249, 115, 22, 0.3); }
+    .sub-neutral { background: var(--bg-pill); color: var(--text-muted); border-color: var(--border); }
+
+    html.dark .sub-blue { color: #60a5fa; }
+    html.dark .sub-purple { color: #c084fc; }
+    html.dark .sub-emerald { color: #34d399; }
+    html.dark .sub-rose { color: #fb7185; }
+    html.dark .sub-indigo { color: #818cf8; }
+    html.dark .sub-cyan { color: #22d3ee; }
+    html.dark .sub-teal { color: #2dd4bf; }
+    html.dark .sub-orange { color: #fb923c; }
+
+    .task-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .task-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* One-Click + 1-4-7 Button */
+    .btn-147 {
+      padding: 0.4rem 0.7rem;
+      border-radius: 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: 1px solid rgba(79, 70, 229, 0.3);
+      background: var(--primary-soft);
+      color: var(--primary);
+      transition: all 0.15s ease;
+    }
+
+    .btn-147:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-147.active {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.3);
+    }
+
+    .mini-icon-btn {
+      padding: 0.4rem 0.5rem;
+      border-radius: 9px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .mini-icon-btn:hover {
+      background: var(--bg-pill);
+      color: var(--text-main);
+    }
+
+    /* =========================================================
+       8. RIGHT COLUMN: 1-4-7 REVISION BOX & TIMER/STOPWATCH
+       ========================================================= */
+    .aside-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .box-147-card {
+      border: 2px solid rgba(99, 102, 241, 0.35);
+    }
+
+    .box-scroll {
+      max-height: 400px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-right: 2px;
+    }
+
+    .rev-due-card {
+      padding: 0.85rem;
+      border-radius: var(--radius-lg);
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .rev-due-card.overdue {
+      background: var(--rose-soft);
+      border-color: rgba(225, 29, 72, 0.4);
+    }
+
+    .rev-master-card {
+      padding: 0.9rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+    }
+
+    .steps-grid.five-cols {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    @media (max-width: 500px) {
+      .steps-grid.five-cols { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .step-btn {
+      padding: 0.45rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      text-align: left;
+      transition: border-color 0.15s ease;
+    }
+
+    .step-btn:hover { border-color: var(--primary); }
+
+    .step-btn.done {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    /* Timer Display Box */
+    .clock-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      margin-top: 0.75rem;
+    }
+
+    .clock-digits {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .laps-list {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      max-height: 110px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+    }
+
+    .lap-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.3rem 0.6rem;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+    }
+
+    /* =========================================================
+       9. TEST ANALYSIS & MISTAKE NOTEBOOK VIEWS
+       ========================================================= */
+    .test-grid {
+      display: grid;
+      grid-template-columns: 8fr 4fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 900px) {
+      .test-grid { grid-template-columns: 1fr; }
+    }
+
+    .chart-container {
+      width: 100%;
+      height: 205px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 0.65rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    td {
+      padding: 0.75rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mistake-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .mistake-grid { grid-template-columns: 1fr; }
+    }
+
+    .mistake-card {
+      padding: 1rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.7rem;
+    }
+
+    /* Toast Stack */
+    .toast-stack {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: 340px;
+      width: calc(100% - 2.5rem);
+      pointer-events: none;
+    }
+
+    .toast-msg {
+      pointer-events: auto;
+      padding: 0.75rem 1rem;
+      border-radius: 14px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      box-shadow: var(--shadow-lg);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .empty-box {
+      padding: 2rem 1rem;
+      border-radius: var(--radius-lg);
+      border: 1px dashed var(--border-strong);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Stack -->
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <!-- Rename College Courses Modal -->
+  <div id="college-rename-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <div>
+          <h3 style="font-size:1rem; font-weight:800;">Customize College Subjects</h3>
+          <p style="font-size:0.75rem; color:var(--text-muted);">Label Major 1, Major 2, Minor 1 &amp; Minor 2</p>
+        </div>
+        <button id="close-rename-modal" class="mini-icon-btn">✕</button>
+      </div>
+      <form id="college-rename-form" style="display:flex; flex-direction:column; gap:0.75rem;">
+        <div>
+          <label style="display:block; font-size:0.72rem; font-weight:700; margin-bottom:4px;">Major 1 Label</label>
+          <input type="text" id="inp-major1" style="width:100%;" placeholder="e.g., Major 1 (Zoology Hons)" />
+        </div>
+        <div>
+          <label style="display:block; font-size:0.72rem; font-weight:700; margin-bottom:4px;">Major 2 Label</label>
+          <input type="text" id="inp-major2" style="width:100%;" placeholder="e.g., Major 2 (Botany)" />
+        </div>
+        <div>
+          <label style="display:block; font-size:0.72rem; font-weight:700; margin-bottom:4px;">Minor 1 Label</label>
+          <input type="text" id="inp-minor1" style="width:100%;" placeholder="e.g., Minor 1 (Chemistry)" />
+        </div>
+        <div>
+          <label style="display:block; font-size:0.72rem; font-weight:700; margin-bottom:4px;">Minor 2 Label</label>
+          <input type="text" id="inp-minor2" style="width:100%;" placeholder="e.g., Minor 2 (SEC / English)" />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; padding:0.7rem;">Save Course Names</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TOP HEADER & DUAL SECTION SWITCHER                        -->
+  <!-- ========================================================= -->
+  <header class="app-header">
+    <div class="header-inner">
+      <!-- Brand Logo (Custom SVG + Optional Image Fallback) -->
+      <div class="brand-box">
+        <div class="brand-logo" aria-label="AcadPulse Logo">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 17H9.5L13 8L19 24L22.5 17H28" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="26" cy="8" r="2.5" fill="#fde047"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            <span>AcadPulse</span>
+            <span class="brand-tag">1-4-7 OS</span>
+          </div>
+          <div class="brand-sub">Pure HTML • CSS • JS Study Tracker</div>
+        </div>
+      </div>
+
+      <!-- (A) NEET vs (B) COLLEGE Switcher -->
+      <div class="domain-switcher">
+        <button id="domain-neet-btn" class="domain-btn active-neet">🩺 (A) NEET</button>
+        <button id="domain-college-btn" class="domain-btn">🎓 (B) COLLEGE</button>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="header-actions">
+        <span class="pill-status" title="Automatically saved to your browser storage">
+          <span class="dot-live"></span>
+          <span id="sync-label">Saved on PC</span>
+        </span>
+
+        <span class="streak-pill mono" title="Consecutive Days Completing Tasks">
+          🔥 <span id="streak-text">0d</span>
+        </span>
+
+        <!-- 1-4-7 Notification Bell -->
+        <div class="rel-wrap">
+          <button id="bell-btn" class="icon-btn" title="1-4-7 Revision Alerts">
+            🔔
+            <span id="bell-count" class="badge-count mono hidden">0</span>
+          </button>
+          <div id="bell-popover" class="popover-box hidden">
+            <div class="popover-head">
+              <div>
+                <div style="font-size:0.78rem; font-weight:800;">1-4-7 Revision Alerts</div>
+                <div style="font-size:0.68rem; color:var(--text-muted);">NEET &amp; College reminders</div>
+              </div>
+              <button id="notif-perm-btn" class="btn-primary" style="padding:0.35rem 0.6rem; font-size:0.68rem;">Desktop Alerts</button>
+            </div>
+            <div id="bell-list" class="popover-body"></div>
+          </div>
+        </div>
+
+        <!-- PC Download & JSON Backup -->
+        <div class="rel-wrap">
+          <button id="backup-btn" class="icon-btn" title="Save PC App & Backup">💾</button>
+          <div id="backup-popover" class="popover-box hidden">
+            <div class="popover-head">
+              <div>
+                <div style="font-size:0.78rem; font-weight:800;">PC App &amp; Data Backup</div>
+                <div style="font-size:0.68rem; color:var(--text-muted);">100% offline capable</div>
+              </div>
+            </div>
+            <div class="popover-body">
+              <button id="download-pc-app-btn" class="menu-item-btn" style="color:var(--primary);">
+                💻 Save App File for PC (.html)
+              </button>
+              <button id="export-json-btn" class="menu-item-btn">
+                ⬇️ Export Tasks Backup (.json)
+              </button>
+              <label class="menu-item-btn" style="cursor:pointer;">
+                ⬆️ Restore Tasks Backup (.json)
+                <input type="file" id="import-json-input" accept=".json" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button id="theme-btn" class="icon-btn" title="Toggle Dark / Light Mode">🌙</button>
+      </div>
+    </div>
+
+    <!-- Dynamic Sub-Navigation Bar -->
+    <div class="sub-nav-bar">
+      <div class="sub-nav-inner">
+        <div id="sub-nav-pills" class="sub-pills-wrap"></div>
+        <button id="customize-college-btn" class="btn-soft hidden">✏️ Rename Courses</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- MAIN WORKSPACE                                            -->
+  <!-- ========================================================= -->
+  <main class="main-container">
+
+    <!-- KPI Telemetry Strip -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">Today's Focus</div>
+          <div id="kpi-today-ratio" class="kpi-val mono">0 / 0</div>
+          <div class="kpi-sub">NEET &amp; College combined</div>
+        </div>
+        <div class="kpi-icon" style="background:var(--primary-soft); color:var(--primary);">✅</div>
+      </div>
+
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">1-4-7 Due Today</div>
+          <div id="kpi-147-due" class="kpi-val mono" style="color:#d97706;">0</div>
+          <div id="kpi-147-total" class="kpi-sub">0 total in 1-4-7 box</div>
+        </div>
+        <div class="kpi-icon" style="background:var(--amber-soft); color:#d97706;">🔁</div>
+      </div>
+
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">Study Balance</div>
+          <div id="kpi-split-ratio" class="kpi-val mono" style="font-size:1rem; color:var(--teal);">0% NEET • 0% Col</div>
+          <div class="kpi-sub">Completed tasks ratio</div>
+        </div>
+        <div class="kpi-icon" style="background:rgba(13,148,136,0.12); color:var(--teal);">⚖️</div>
+      </div>
+
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">NEET Countdown</div>
+          <div style="display:flex; align-items:center; gap:6px; margin-top:2px;">
+            <span id="kpi-neet-days" class="kpi-val mono" style="color:var(--rose); margin-top:0;">--d</span>
+            <input type="date" id="neet-target-picker" value="2027-05-02" class="mono" style="padding:2px 6px; font-size:0.7rem;" title="Set NEET Exam Date" />
+          </div>
+          <div class="kpi-sub">Adjust exam date</div>
+        </div>
+        <div class="kpi-icon" style="background:var(--rose-soft); color:var(--rose);">🎯</div>
+      </div>
+    </section>
+
+    <!-- Due 1-4-7 Banner -->
+    <div id="due-banner" class="due-banner hidden">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <div style="width:36px; height:36px; border-radius:11px; background:#f59e0b; color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.1rem;">🔔</div>
+        <div>
+          <div id="due-banner-heading" style="font-size:0.85rem; font-weight:800;">1-4-7 Revisions Due Today!</div>
+          <div style="font-size:0.72rem; color:var(--text-muted);">Review your scheduled active-recall topics in the 1-4-7 Box below.</div>
+        </div>
+      </div>
+      <button id="jump-147-btn" class="btn-amber">Review Now ↓</button>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- MODE 1: PLANNER + 1-4-7 BOX + CUSTOM TIMER/STOPWATCH    -->
+    <!-- ======================================================= -->
+    <div id="planner-workspace" style="display:flex; flex-direction:column; gap:1.25rem;">
+      <!-- Calendar Bar -->
+      <section class="panel-card">
+        <div class="cal-toolbar">
+          <div class="cal-nav-group">
+            <button id="prev-week-btn" class="btn-soft">◀</button>
+            <h2 id="week-month-label" style="font-size:0.95rem; font-weight:800; min-width:140px; text-align:center;">December 2026</h2>
+            <button id="next-week-btn" class="btn-soft">▶</button>
+            <button id="today-btn" class="btn-soft" style="color:var(--primary);">Today</button>
+          </div>
+
+          <div class="cal-nav-group">
+            <div class="segmented">
+              <button id="cal-strip-btn" class="seg-btn active">Week</button>
+              <button id="cal-month-btn" class="seg-btn">Month</button>
+            </div>
+
+            <div class="segmented">
+              <button id="scope-section-btn" class="seg-btn active">Current Section</button>
+              <button id="scope-all-btn" class="seg-btn">All Sections</button>
+            </div>
+
+            <button id="toggle-analysis-btn" class="btn-soft">📊 Study Analysis</button>
+            <input type="date" id="jump-date-input" class="mono" style="padding:0.4rem 0.6rem; font-size:0.75rem;" />
+          </div>
+        </div>
+
+        <!-- Collapsible Subject Analysis Drawer -->
+        <div id="analysis-drawer" class="analysis-grid hidden"></div>
+
+        <!-- 7-Day Date Strip -->
+        <div id="seven-day-grid" class="seven-day-grid"></div>
+
+        <!-- Full Month Calendar Grid -->
+        <div id="full-month-wrap" class="hidden">
+          <div class="month-weekdays">
+            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+          </div>
+          <div id="full-month-grid" class="month-grid"></div>
+        </div>
+      </section>
+
+      <!-- Two-Column Workspace -->
+      <div class="workspace-grid">
+        <!-- LEFT: DAILY TASK PLANNER -->
+        <section class="panel-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.65rem;">
+            <div>
+              <div style="display:flex; align-items:center; gap:0.4rem;">
+                <span id="active-domain-badge" class="tag-pill sub-indigo">NEET</span>
+                <span id="active-section-label" style="font-size:0.72rem; font-weight:800; color:var(--text-muted);">PHYSICS</span>
+              </div>
+              <h1 id="planner-date-heading" style="font-size:1.15rem; font-weight:800; margin-top:0.2rem;">Saturday, Dec 5, 2026</h1>
+            </div>
+            <span id="section-progress-pill" class="tag-pill sub-neutral mono">0 / 0 Done</span>
+          </div>
+
+          <div class="progress-track">
+            <div id="section-progress-bar" class="progress-fill" style="width:0%;"></div>
+          </div>
+
+          <!-- Add Task Form -->
+          <form id="add-task-form" class="task-form-box">
+            <div class="form-row">
+              <select id="task-section-select" style="font-weight:700;"></select>
+              <div class="flex-1">
+                <input type="text" id="task-title-input" list="smart-topic-list" required style="width:100%;" placeholder="What will you study, revise, or practice today?..." />
+                <datalist id="smart-topic-list"></datalist>
+              </div>
+            </div>
+
+            <div class="form-row" style="justify-content:space-between; align-items:center;">
+              <div class="form-row">
+                <select id="task-activity-select" style="font-size:0.74rem;">
+                  <option value="Study">📖 Lecture / Theory</option>
+                  <option value="NCERT / Notes">📚 NCERT / Notes</option>
+                  <option value="PYQ / Questions">✍️ PYQ / Numericals</option>
+                  <option value="Assignment / Lab">🧪 Assignment / Practical</option>
+                  <option value="Revision">🔁 Revision</option>
+                </select>
+                <select id="task-prio-select" style="font-size:0.74rem;">
+                  <option value="NORMAL">Normal</option>
+                  <option value="HIGH">🔥 High Priority</option>
+                </select>
+                <input type="time" id="task-time-input" class="mono" style="font-size:0.74rem;" />
+              </div>
+
+              <button type="submit" class="btn-primary">+ Add Task</button>
+            </div>
+          </form>
+
+          <!-- Tasks List -->
+          <div id="tasks-container" class="task-list"></div>
+        </section>
+
+        <!-- RIGHT: 1-4-7 REVISION BOX + CUSTOM TIMER & STOPWATCH -->
+        <aside id="box-147-anchor" class="aside-stack">
+          <!-- 1-4-7 REVISION BOX -->
+          <div class="panel-card box-147-card" style="display:flex; flex-direction:column; gap:0.85rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:0.75rem; border-bottom:1px solid var(--border);">
+              <div style="display:flex; align-items:center; gap:0.6rem;">
+                <div style="width:36px; height:36px; border-radius:11px; background:var(--amber-soft); color:#d97706; display:flex; align-items:center; justify-content:center; font-size:1.1rem;">🔁</div>
+                <div>
+                  <h2 style="font-size:0.98rem; font-weight:800;">1-4-7 Revision Box</h2>
+                  <p style="font-size:0.7rem; color:var(--text-muted);">Saved topics &amp; Day +1, +4, +7 alerts</p>
+                </div>
+              </div>
+              <span id="saved-147-badge" class="tag-pill mono" style="background:var(--amber-soft); color:#d97706;">0 Saved</span>
+            </div>
+
+            <div class="segmented" style="display:grid; grid-template-columns:1fr 1fr;">
+              <button id="tab-147-due" class="seg-btn active">Due (<span id="due-147-num">0</span>)</button>
+              <button id="tab-147-all" class="seg-btn">All 1-4-7 (<span id="all-147-num">0</span>)</button>
+            </div>
+
+            <label style="display:flex; align-items:center; justify-content:space-between; padding:0.55rem 0.75rem; border-radius:12px; background:var(--bg-subtle); border:1px solid var(--border); font-size:0.74rem; font-weight:600; cursor:pointer;">
+              <span>Long-Term Mode (+14d &amp; +21d)</span>
+              <input type="checkbox" id="toggle-1421" style="width:16px; height:16px; accent-color:var(--primary);" />
+            </label>
+
+            <div id="box-147-list" class="box-scroll"></div>
+          </div>
+
+          <!-- CUSTOM TIMER & STOPWATCH -->
+          <div class="panel-card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <div class="segmented">
+                <button id="mode-timer-btn" class="seg-btn active">⏱️ Timer</button>
+                <button id="mode-stopwatch-btn" class="seg-btn">⏱ Stopwatch</button>
+              </div>
+
+              <div id="timer-presets-wrap" class="segmented mono">
+                <button data-mins="25" class="timer-btn seg-btn active">25m</button>
+                <button data-mins="50" class="timer-btn seg-btn">50m</button>
+                <button data-mins="200" class="timer-btn seg-btn" title="3h 20m NEET Exam">3h20m</button>
+              </div>
+            </div>
+
+            <!-- Custom Hours & Minutes Setter -->
+            <div id="custom-timer-bar" style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-top:0.75rem; padding:0.5rem 0.75rem; border-radius:12px; background:var(--bg-subtle); border:1px solid var(--border); font-size:0.74rem;">
+              <span style="font-weight:700; color:var(--text-muted);">Set Custom:</span>
+              <div style="display:flex; align-items:center; gap:0.35rem;">
+                <input type="number" id="custom-hrs-input" min="0" max="12" value="0" class="mono" style="width:52px; padding:0.3rem; text-align:center;" />
+                <span style="font-weight:700; color:var(--text-muted);">h</span>
+                <input type="number" id="custom-mins-input" min="0" max="59" value="45" class="mono" style="width:52px; padding:0.3rem; text-align:center;" />
+                <span style="font-weight:700; color:var(--text-muted);">m</span>
+                <button type="button" id="apply-custom-timer-btn" class="btn-primary" style="padding:0.35rem 0.65rem; font-size:0.72rem;">Set</button>
+              </div>
+            </div>
+
+            <div class="clock-box">
+              <div>
+                <div id="clock-display" class="clock-digits mono">25:00</div>
+                <div id="clock-status" style="font-size:0.72rem; color:var(--text-muted);">Ready for deep study</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.4rem;">
+                <button id="clock-start-btn" class="btn-primary">▶ Start</button>
+                <button id="clock-lap-btn" class="btn-amber hidden">Lap</button>
+                <button id="clock-reset-btn" class="btn-soft" title="Reset">↺</button>
+              </div>
+            </div>
+
+            <div id="stopwatch-laps-box" class="laps-list mono hidden"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- MODE 2: NEET TEST & SCORE ANALYSIS SECTION              -->
+    <!-- ======================================================= -->
+    <section id="neet-test-workspace" class="hidden">
+      <div class="test-grid">
+        <div class="panel-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+            <div>
+              <h2 style="font-size:1.05rem; font-weight:800;">NEET Mock Test &amp; Score Analysis (/720)</h2>
+              <p style="font-size:0.75rem; color:var(--text-muted);">Track Physics, Chemistry, Botany &amp; Zoology scores</p>
+            </div>
+            <div style="display:flex; gap:1rem; text-align:right;">
+              <div>
+                <div id="test-peak-score" class="mono" style="font-size:1.15rem; font-weight:800; color:var(--emerald);">0/720</div>
+                <div style="font-size:0.65rem; text-transform:uppercase; color:var(--text-muted);">Best Score</div>
+              </div>
+              <div>
+                <div id="test-avg-score" class="mono" style="font-size:1.15rem; font-weight:800; color:var(--primary);">0</div>
+                <div style="font-size:0.65rem; text-transform:uppercase; color:var(--text-muted);">Avg Score</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="test-chart-box" class="chart-container"></div>
+
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Test</th>
+                  <th>Total /720</th>
+                  <th>Phy / Chem / Bot / Zoo</th>
+                  <th>Weak Topic / Error</th>
+                  <th style="text-align:right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="test-history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Log Score Form -->
+        <form id="neet-test-form" class="panel-card" style="display:flex; flex-direction:column; gap:0.8rem;">
+          <h3 style="font-size:0.95rem; font-weight:800;">Log NEET Test Score</h3>
+          <div class="form-row">
+            <div class="flex-1">
+              <label style="display:block; font-size:0.7rem; font-weight:700; margin-bottom:4px;">Test Name</label>
+              <input type="text" id="nt-name" required style="width:100%;" placeholder="e.g., Major Test 01" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.7rem; font-weight:700; margin-bottom:4px;">Date</label>
+              <input type="date" id="nt-date" required class="mono" />
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
+            <div>
+              <label style="display:block; font-size:0.7rem; font-weight:700; color:#2563eb; margin-bottom:4px;">Physics (/180)</label>
+              <input type="number" id="nt-phy" min="-45" max="180" required class="mono" style="width:100%;" placeholder="150" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.7rem; font-weight:700; color:#7c3aed; margin-bottom:4px;">Chemistry (/180)</label>
+              <input type="number" id="nt-chem" min="-45" max="180" required class="mono" style="width:100%;" placeholder="155" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.7rem; font-weight:700; color:#059669; margin-bottom:4px;">Botany (/180)</label>
+              <input type="number" id="nt-bot" min="-45" max="180" required class="mono" style="width:100%;" placeholder="165" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.7rem; font-weight:700; color:#e11d48; margin-bottom:4px;">Zoology (/180)</label>
+              <input type="number" id="nt-zoo" min="-45" max="180" required class="mono" style="width:100%;" placeholder="170" />
+            </div>
+          </div>
+
+          <div>
+            <label style="display:block; font-size:0.7rem; font-weight:700; margin-bottom:4px;">Mistake / Weak Chapter Note</label>
+            <input type="text" id="nt-note" style="width:100%;" placeholder="e.g., Calculation error in Electrostatics" />
+          </div>
+
+          <button type="submit" class="btn-primary" style="width:100%; padding:0.75rem;">Save &amp; Analyze Test</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- MODE 3: MISTAKE & FORMULA NOTEBOOK                      -->
+    <!-- ======================================================= -->
+    <section id="mistake-notebook-workspace" class="hidden">
+      <div class="panel-card">
+        <div style="margin-bottom:0.9rem;">
+          <h2 style="font-size:1.05rem; font-weight:800;">NEET Mistake &amp; High-Yield Formula Notebook</h2>
+          <p style="font-size:0.75rem; color:var(--text-muted);">Save tricky questions, NCERT exceptions, and formulas—and push any of them to your 1-4-7 Revision Box!</p>
+        </div>
+
+        <form id="mistake-form" class="task-form-box">
+          <div class="form-row">
+            <select id="mk-subject" style="font-weight:700;">
+              <option value="PHYSICS">Physics</option>
+              <option value="CHEMISTRY">Chemistry</option>
+              <option value="BOTANY">Botany</option>
+              <option value="ZOOLOGY">Zoology</option>
+            </select>
+            <input type="text" id="mk-concept" required class="flex-1" placeholder="Concept / Tricky Question / NCERT Line..." />
+            <input type="text" id="mk-fix" required class="flex-1" placeholder="Correct Formula / Key Takeaway..." />
+            <button type="submit" class="btn-primary" style="background:var(--rose);">+ Save Note</button>
+          </div>
+        </form>
+
+        <div id="mistake-cards-grid" class="mistake-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================
+       PURE VANILLA JAVASCRIPT ENGINE (100% OFFLINE & ZERO CDNs)
+       ========================================================= */
+    const STORAGE_KEY = 'acadpulse_pure_html_css_js_v1';
+
+    const NEET_SECTIONS = [
+      { id: 'PHYSICS', label: 'Physics', badge: 'sub-blue' },
+      { id: 'CHEMISTRY', label: 'Chemistry', badge: 'sub-purple' },
+      { id: 'BOTANY', label: 'Botany', badge: 'sub-emerald' },
+      { id: 'ZOOLOGY', label: 'Zoology', badge: 'sub-rose' },
+      { id: 'TEST', label: 'Test & Analysis', badge: 'sub-orange' },
+      { id: 'MISTAKES', label: 'Mistake Notebook', badge: 'sub-neutral' }
+    ];
+
+    const TOPIC_AUTOCOMPLETE = {
+      PHYSICS: ['Electrostatics: Gauss Law & Flux', 'Current Electricity & Kirchhoff Laws', 'Rotational Motion & Moment of Inertia', 'Ray & Wave Optics', 'Modern Physics: Atoms, Nuclei & Dual Nature', 'Thermodynamics & KTG'],
+      CHEMISTRY: ['Chemical Bonding & MOT', 'GOC: Inductive, Resonance & Hyperconjugation', 'Aldehydes, Ketones & Carboxylic Acids', 'Electrochemistry & Nernst Equation', 'Coordination Compounds & CFT', 'Chemical & Ionic Equilibrium'],
+      BOTANY: ['Cell: The Unit of Life & Cell Cycle', 'Molecular Basis of Inheritance (Lac Operon)', 'Principles of Inheritance & Variation', 'Photosynthesis & Respiration in Plants', 'Ecology: Organisms & Ecosystems'],
+      ZOOLOGY: ['Human Physiology: Cardiac Cycle & ECG', 'Neural & Chemical Coordination', 'Human Reproduction & Reproductive Health', 'Biotechnology: Principles & Applications', 'Human Health & Disease']
+    };
+
+    let state = {
+      neetExamDate: '2027-05-02',
+      collegeNames: {
+        MAJOR1: 'Major 1',
+        MAJOR2: 'Major 2',
+        MINOR1: 'Minor 1',
+        MINOR2: 'Minor 2'
+      },
+      extend1421: false,
+      tasks: [],
+      neetTests: [],
+      mistakes: []
+    };
+
+    let activeDomain = 'NEET'; // 'NEET' | 'COLLEGE'
+    let activeSection = 'PHYSICS';
+    let calLayout = 'strip'; // 'strip' | 'month'
+    let scopeMode = 'SECTION'; // 'SECTION' | 'ALL'
+    let boxTab = 'due'; // 'due' | 'all'
+    let showAnalysis = false;
+    let editingTaskId = null;
+    let selectedDate = getTodayStr();
+    let anchorDate = getTodayStr();
+
+    // Timer & Stopwatch state
+    let clockMode = 'timer'; // 'timer' | 'stopwatch'
+    let timerSecs = 25 * 60;
+    let timerBase = 25;
+    let stopwatchSecs = 0;
+    let stopwatchLaps = [];
+    let timerInterval = null;
+    let timerRunning = false;
+
+    // ==========================================
+    // DATE & STRING HELPERS
+    // ==========================================
+    function formatDateStr(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getTodayStr() {
+      return formatDateStr(new Date());
+    }
+
+    function parseDateStr(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addDays(str, delta) {
+      const d = parseDateStr(str);
+      d.setDate(d.getDate() + delta);
+      return formatDateStr(d);
+    }
+
+    function prettyDate(str) {
+      return parseDateStr(str).toLocaleDateString('en-US', {
+        weekday: 'long', month: 'short', day: 'numeric', year: 'numeric'
+      });
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function getCollegeSections() {
+      return [
+        { id: 'MAJOR1', label: state.collegeNames.MAJOR1 || 'Major 1', badge: 'sub-indigo' },
+        { id: 'MAJOR2', label: state.collegeNames.MAJOR2 || 'Major 2', badge: 'sub-cyan' },
+        { id: 'MINOR1', label: state.collegeNames.MINOR1 || 'Minor 1', badge: 'sub-teal' },
+        { id: 'MINOR2', label: state.collegeNames.MINOR2 || 'Minor 2', badge: 'sub-orange' }
+      ];
+    }
+
+    function getSectionMeta(domain, sectionId) {
+      if (domain === 'NEET') {
+        return NEET_SECTIONS.find(s => s.id === sectionId) || NEET_SECTIONS[0];
+      }
+      const col = getCollegeSections();
+      return col.find(s => s.id === sectionId) || col[0];
+    }
+
+    // ==========================================
+    // LOCAL STORAGE PERSISTENCE
+    // ==========================================
+    function loadAllData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            collegeNames: { ...state.collegeNames, ...(parsed.collegeNames || {}) },
+            tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+            neetTests: Array.isArray(parsed.neetTests) ? parsed.neetTests : [],
+            mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : []
+          };
+        }
+      } catch (e) {}
+    }
+
+    function persistAllData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const lbl = document.getElementById('sync-label');
+        if (lbl) {
+          lbl.textContent = 'Saved ✓';
+          setTimeout(() => { lbl.textContent = 'Saved on PC'; }, 1200);
+        }
+      } catch (e) {}
+    }
+
+    // ==========================================
+    // AUDIO CHIME & TOASTS
+    // ==========================================
+    function playChime() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new Ctx();
+        const now = ctx.currentTime;
+        [587.33, 880].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.12);
+          gain.gain.setValueAtTime(0.001, now + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.12 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.12 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.12);
+          osc.stop(now + i * 0.12 + 0.35);
+        });
+      } catch (e) {}
+    }
+
+    function toast(msg) {
+      const stack = document.getElementById('toast-stack');
+      const el = document.createElement('div');
+      el.className = 'toast-msg';
+      el.innerHTML = `<span>${esc(msg)}</span><button style="color:#94a3b8; font-weight:800;">✕</button>`;
+      el.querySelector('button').onclick = () => el.remove();
+      stack.appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    }
+
+    // ==========================================
+    // 1-4-7 REVISION ENGINE
+    // ==========================================
+    function toggleTask147(taskId) {
+      const t = state.tasks.find(x => x.id === taskId);
+      if (!t) return;
+
+      if (!t.in147) {
+        t.in147 = true;
+        t.revisions = {
+          d1: { date: addDays(t.date, 1), done: false },
+          d4: { date: addDays(t.date, 4), done: false },
+          d7: { date: addDays(t.date, 7), done: false },
+          d14: { date: addDays(t.date, 14), done: false },
+          d21: { date: addDays(t.date, 21), done: false }
+        };
+        persistAllData();
+        renderAll();
+        playChime();
+        toast(`Saved "${t.title}" to 1-4-7 Box! Reminders: ${t.revisions.d1.date}, ${t.revisions.d4.date} & ${t.revisions.d7.date}.`);
+      } else {
+        t.in147 = false;
+        t.revisions = null;
+        persistAllData();
+        renderAll();
+        toast(`Removed "${t.title}" from 1-4-7 Box.`);
+      }
+    }
+
+    function toggleRevStep(taskId, stepKey) {
+      const t = state.tasks.find(x => x.id === taskId);
+      if (!t || !t.revisions || !t.revisions[stepKey]) return;
+      t.revisions[stepKey].done = !t.revisions[stepKey].done;
+      persistAllData();
+      renderAll();
+      if (t.revisions[stepKey].done) {
+        playChime();
+        toast(`Completed ${stepKey.toUpperCase()} revision for "${t.title}"!`);
+      }
+    }
+
+    function snoozeRevStep(taskId, stepKey) {
+      const t = state.tasks.find(x => x.id === taskId);
+      if (!t || !t.revisions || !t.revisions[stepKey]) return;
+      t.revisions[stepKey].date = addDays(getTodayStr(), 1);
+      persistAllData();
+      renderAll();
+      toast(`Snoozed "${t.title}" reminder to tomorrow.`);
+    }
+
+    function getActiveRevKeys() {
+      return state.extend1421 ? ['d1', 'd4', 'd7', 'd14', 'd21'] : ['d1', 'd4', 'd7'];
+    }
+
+    function getDueRevisions() {
+      const today = getTodayStr();
+      const keys = getActiveRevKeys();
+      const labels = { d1: 'Day +1', d4: 'Day +4', d7: 'Day +7', d14: 'Day +14', d21: 'Day +21' };
+      const due = [];
+
+      state.tasks.forEach(t => {
+        if (!t.in147 || !t.revisions) return;
+        keys.forEach(k => {
+          const r = t.revisions[k];
+          if (r && !r.done && r.date <= today) {
+            due.push({
+              taskId: t.id,
+              stepKey: k,
+              stepLabel: labels[k],
+              dueDate: r.date,
+              isOverdue: r.date < today,
+              domain: t.domain,
+              section: t.section,
+              title: t.title
+            });
+          }
+        });
+      });
+
+      return due.sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+    }
+
+    function calcStreak() {
+      const days = new Set(state.tasks.filter(t => t.completed).map(t => t.date));
+      if (!days.size) return 0;
+      let s = 0;
+      let cur = getTodayStr();
+      if (!days.has(cur)) cur = addDays(cur, -1);
+      while (days.has(cur)) {
+        s++;
+        cur = addDays(cur, -1);
+      }
+      return s;
+    }
+
+    // ==========================================
+    // RENDER TOP NAVIGATION & KPIs
+    // ==========================================
+    function renderTopNavigation() {
+      const neetBtn = document.getElementById('domain-neet-btn');
+      const colBtn = document.getElementById('domain-college-btn');
+      const renameBtn = document.getElementById('customize-college-btn');
+
+      if (activeDomain === 'NEET') {
+        neetBtn.className = 'domain-btn active-neet';
+        colBtn.className = 'domain-btn';
+        renameBtn.classList.add('hidden');
+      } else {
+        colBtn.className = 'domain-btn active-college';
+        neetBtn.className = 'domain-btn';
+        renameBtn.classList.remove('hidden');
+      }
+
+      const subBar = document.getElementById('sub-nav-pills');
+      const sections = activeDomain === 'NEET' ? NEET_SECTIONS : getCollegeSections();
+
+      subBar.innerHTML = sections.map(sec => {
+        const isActive = sec.id === activeSection;
+        const count = state.tasks.filter(t => t.domain === activeDomain && t.section === sec.id && !t.completed).length;
+        const activeCls = isActive ? (activeDomain === 'NEET' ? 'active-neet' : 'active-college') : '';
+        return `
+          <button data-sec="${sec.id}" class="sub-pill ${activeCls}">
+            <span>${esc(sec.label)}</span>
+            ${count > 0 && sec.id !== 'TEST' && sec.id !== 'MISTAKES' ? `<span class="sub-pill-count mono">${count}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('#sub-nav-pills .sub-pill').forEach(btn => {
+        btn.onclick = () => {
+          activeSection = btn.dataset.sec;
+          renderAll();
+        };
+      });
+
+      // KPIs
+      const today = getTodayStr();
+      const exam = parseDateStr(state.neetExamDate || '2027-05-02');
+      const daysLeft = Math.max(0, Math.ceil((exam - parseDateStr(today)) / 86400000));
+      document.getElementById('neet-target-picker').value = state.neetExamDate || '2027-05-02';
+      document.getElementById('kpi-neet-days').textContent = `${daysLeft}d`;
+
+      const todayAll = state.tasks.filter(t => t.date === today);
+      const todayDone = todayAll.filter(t => t.completed);
+      document.getElementById('kpi-today-ratio').textContent = `${todayDone.length} / ${todayAll.length}`;
+
+      const neetDone = state.tasks.filter(t => t.domain === 'NEET' && t.completed).length;
+      const colDone = state.tasks.filter(t => t.domain === 'COLLEGE' && t.completed).length;
+      const totDone = neetDone + colDone;
+      const neetPct = totDone ? Math.round((neetDone / totDone) * 100) : 0;
+      const colPct = totDone ? 100 - neetPct : 0;
+      document.getElementById('kpi-split-ratio').textContent = `${neetPct}% NEET • ${colPct}% Col`;
+
+      const saved147Count = state.tasks.filter(t => t.in147).length;
+      document.getElementById('kpi-147-total').textContent = `${saved147Count} total in 1-4-7 box`;
+      document.getElementById('streak-text').textContent = `${calcStreak()}d`;
+
+      const dueList = getDueRevisions();
+      document.getElementById('kpi-147-due').textContent = dueList.length;
+      const bellCount = document.getElementById('bell-count');
+      const dueBanner = document.getElementById('due-banner');
+
+      if (dueList.length > 0) {
+        bellCount.textContent = dueList.length;
+        bellCount.classList.remove('hidden');
+        dueBanner.classList.remove('hidden');
+        document.getElementById('due-banner-heading').textContent =
+          `1-4-7 Reminder: ${dueList.length} revision${dueList.length > 1 ? 's' : ''} due across your subjects!`;
+      } else {
+        bellCount.classList.add('hidden');
+        dueBanner.classList.add('hidden');
+      }
+
+      const bellList = document.getElementById('bell-list');
+      bellList.innerHTML = '';
+      if (dueList.length === 0) {
+        bellList.innerHTML = `<div style="padding:1.2rem; text-align:center; font-size:0.75rem; color:var(--text-muted);">No 1-4-7 revisions due right now!</div>`;
+      } else {
+        dueList.forEach(item => {
+          const meta = getSectionMeta(item.domain, item.section);
+          const row = document.createElement('div');
+          row.style.cssText = 'padding:0.65rem; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:0.5rem;';
+          row.innerHTML = `
+            <div style="min-width:0;">
+              <div style="display:flex; align-items:center; gap:0.35rem;">
+                <span class="tag-pill mono ${item.isOverdue ? 'sub-rose' : 'sub-orange'}">${item.stepLabel}</span>
+                <span style="font-size:0.68rem; font-weight:700; color:var(--text-muted);">${item.domain} • ${esc(meta.label)}</span>
+              </div>
+              <div style="font-size:0.78rem; font-weight:700; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(item.title)}</div>
+            </div>
+            <button class="b-done btn-primary" style="padding:0.35rem 0.65rem; font-size:0.7rem;">Done</button>
+          `;
+          row.querySelector('.b-done').onclick = () => toggleRevStep(item.taskId, item.stepKey);
+          bellList.appendChild(row);
+        });
+      }
+    }
+
+    function renderWorkspaceViews() {
+      const plannerWs = document.getElementById('planner-workspace');
+      const testWs = document.getElementById('neet-test-workspace');
+      const mistakeWs = document.getElementById('mistake-notebook-workspace');
+
+      plannerWs.classList.add('hidden');
+      testWs.classList.add('hidden');
+      mistakeWs.classList.add('hidden');
+
+      if (activeDomain === 'NEET' && activeSection === 'TEST') {
+        testWs.classList.remove('hidden');
+        renderNeetTestAnalysis();
+        return;
+      }
+
+      if (activeDomain === 'NEET' && activeSection === 'MISTAKES') {
+        mistakeWs.classList.remove('hidden');
+        renderMistakeNotebook();
+        return;
+      }
+
+      plannerWs.classList.remove('hidden');
+      renderDateStrip();
+      renderAnalysisDrawer();
+      renderDailyPlanner();
+      render147Box();
+    }
+
+    function renderDateStrip() {
+      const anchor = parseDateStr(anchorDate);
+      const today = getTodayStr();
+      document.getElementById('jump-date-input').value = selectedDate;
+
+      document.getElementById('cal-strip-btn').classList.toggle('active', calLayout === 'strip');
+      document.getElementById('cal-month-btn').classList.toggle('active', calLayout === 'month');
+      document.getElementById('scope-section-btn').classList.toggle('active', scopeMode === 'SECTION');
+      document.getElementById('scope-all-btn').classList.toggle('active', scopeMode === 'ALL');
+
+      const grid = document.getElementById('seven-day-grid');
+      const monthWrap = document.getElementById('full-month-wrap');
+
+      if (calLayout === 'strip') {
+        grid.classList.remove('hidden');
+        monthWrap.classList.add('hidden');
+
+        const sunday = new Date(anchor);
+        sunday.setDate(anchor.getDate() - anchor.getDay());
+        document.getElementById('week-month-label').textContent = sunday.toLocaleDateString('en-US', {
+          month: 'long', year: 'numeric'
+        });
+
+        grid.innerHTML = '';
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(sunday);
+          d.setDate(sunday.getDate() + i);
+          const key = formatDateStr(d);
+          const dayTasks = state.tasks.filter(t => t.date === key && (scopeMode === 'ALL' || (t.domain === activeDomain && t.section === activeSection)));
+          const isSel = key === selectedDate;
+          const isToday = key === today;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `day-pill-btn ${isSel ? 'selected' : ''}`;
+          btn.innerHTML = `
+            <span style="font-size:0.65rem; font-weight:800; text-transform:uppercase; opacity:0.75;">
+              ${d.toLocaleDateString('en-US', { weekday: 'short' })}
+            </span>
+            <span class="mono" style="font-size:0.95rem; font-weight:800; ${isToday && !isSel ? 'color:var(--primary); text-decoration:underline;' : ''}">
+              ${d.getDate()}
+            </span>
+            <span style="height:6px; display:flex; align-items:center;">
+              ${dayTasks.length > 0 ? `<span style="width:6px; height:6px; border-radius:50%; background:${isSel ? '#fff' : 'var(--primary)'};"></span>` : ''}
+            </span>
+          `;
+          btn.onclick = () => {
+            selectedDate = key;
+            renderWorkspaceViews();
+          };
+          grid.appendChild(btn);
+        }
+      } else {
+        grid.classList.add('hidden');
+        monthWrap.classList.remove('hidden');
+
+        const y = anchor.getFullYear();
+        const m = anchor.getMonth();
+        const first = new Date(y, m, 1);
+        document.getElementById('week-month-label').textContent = first.toLocaleDateString('en-US', {
+          month: 'long', year: 'numeric'
+        });
+        const offset = first.getDay();
+        const total = new Date(y, m + 1, 0).getDate();
+        const prevTot = new Date(y, m, 0).getDate();
+
+        const mGrid = document.getElementById('full-month-grid');
+        mGrid.innerHTML = '';
+        for (let i = 0; i < 42; i++) {
+          let cellDate;
+          let inMonth = true;
+          if (i < offset) {
+            cellDate = new Date(y, m - 1, prevTot - offset + i + 1);
+            inMonth = false;
+          } else if (i >= offset + total) {
+            cellDate = new Date(y, m + 1, i - (offset + total) + 1);
+            inMonth = false;
+          } else {
+            cellDate = new Date(y, m, i - offset + 1);
+          }
+          const key = formatDateStr(cellDate);
+          const dayTasks = state.tasks.filter(t => t.date === key && (scopeMode === 'ALL' || (t.domain === activeDomain && t.section === activeSection)));
+          const isSel = key === selectedDate;
+          const isToday = key === today;
+
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = `month-cell ${!inMonth ? 'muted' : ''} ${isSel ? 'selected' : ''}`;
+          cell.innerHTML = `
+            <span class="mono" style="font-size:0.76rem; font-weight:800; ${isToday && !isSel ? 'color:var(--primary); text-decoration:underline;' : ''}">${cellDate.getDate()}</span>
+            ${dayTasks.length > 0 ? `<span class="tag-pill mono" style="font-size:0.62rem; padding:0 5px; background:${isSel ? 'rgba(255,255,255,0.25)' : 'var(--primary-soft)'}; color:${isSel ? '#fff' : 'var(--primary)'};">${dayTasks.length}</span>` : '<span style="height:12px;"></span>'}
+          `;
+          cell.onclick = () => {
+            selectedDate = key;
+            anchorDate = key;
+            renderWorkspaceViews();
+          };
+          mGrid.appendChild(cell);
+        }
+      }
+    }
+
+    function renderAnalysisDrawer() {
+      const wrap = document.getElementById('analysis-drawer');
+      wrap.classList.toggle('hidden', !showAnalysis);
+      if (!showAnalysis) return;
+
+      const list = activeDomain === 'NEET'
+        ? NEET_SECTIONS.filter(s => s.id !== 'TEST' && s.id !== 'MISTAKES')
+        : getCollegeSections();
+
+      wrap.innerHTML = list.map(sec => {
+        const items = state.tasks.filter(t => t.domain === activeDomain && t.section === sec.id);
+        const done = items.filter(t => t.completed).length;
+        const in147 = items.filter(t => t.in147).length;
+        const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+
+        return `
+          <div class="analysis-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
+              <span class="tag-pill ${sec.badge}">${esc(sec.label)}</span>
+              <span class="mono" style="font-size:0.72rem; font-weight:800;">${done}/${items.length}</span>
+            </div>
+            <div class="progress-track" style="height:6px; margin-bottom:0.4rem;">
+              <div class="progress-fill" style="width:${pct}%;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.68rem; color:var(--text-muted);">
+              <span>${pct}% Done</span>
+              <span style="color:#d97706; font-weight:700;">${in147} in 1-4-7</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDailyPlanner() {
+      const meta = getSectionMeta(activeDomain, activeSection);
+      document.getElementById('active-domain-badge').textContent = activeDomain;
+      document.getElementById('active-section-label').textContent = scopeMode === 'ALL' ? 'ALL SECTIONS OVERVIEW' : meta.label.toUpperCase();
+      document.getElementById('planner-date-heading').textContent = prettyDate(selectedDate);
+
+      const secSel = document.getElementById('task-section-select');
+      const options = activeDomain === 'NEET'
+        ? NEET_SECTIONS.filter(s => s.id !== 'TEST' && s.id !== 'MISTAKES')
+        : getCollegeSections();
+      secSel.innerHTML = options.map(o => `<option value="${o.id}" ${o.id === activeSection ? 'selected' : ''}>${esc(o.label)}</option>`).join('');
+
+      const dl = document.getElementById('smart-topic-list');
+      const suggestions = activeDomain === 'NEET' ? (TOPIC_AUTOCOMPLETE[activeSection] || []) : [];
+      dl.innerHTML = suggestions.map(s => `<option value="${esc(s)}"></option>`).join('');
+
+      const tasks = state.tasks.filter(t => {
+        if (t.date !== selectedDate) return false;
+        if (scopeMode === 'ALL') return true;
+        return t.domain === activeDomain && t.section === activeSection;
+      });
+
+      const done = tasks.filter(t => t.completed).length;
+      const pct = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
+
+      document.getElementById('section-progress-pill').textContent = `${done} / ${tasks.length} Done (${pct}%)`;
+      document.getElementById('section-progress-bar').style.width = `${pct}%`;
+
+      const container = document.getElementById('tasks-container');
+      container.innerHTML = '';
+
+      if (tasks.length === 0) {
+        container.innerHTML = `
+          <div class="empty-box">
+            <div style="font-weight:700; color:var(--text-main); margin-bottom:4px;">No tasks planned for ${esc(meta.label)} on this date</div>
+            <div>Add your lecture, chapter, or assignment above and tap <strong>+ 1-4-7</strong> to lock in revision reminders.</div>
+          </div>
+        `;
+        return;
+      }
+
+      tasks.forEach(t => {
+        const tMeta = getSectionMeta(t.domain, t.section);
+        const isEditing = editingTaskId === t.id;
+        const card = document.createElement('div');
+        card.className = `task-item ${t.completed ? 'completed' : ''}`;
+
+        if (isEditing) {
+          card.innerHTML = `
+            <div style="display:flex; flex:1; gap:0.5rem; flex-wrap:wrap; width:100%;">
+              <input type="text" class="ed-title flex-1" value="${esc(t.title)}" />
+              <button type="button" class="ed-save btn-primary">Save</button>
+              <button type="button" class="ed-cancel btn-soft">Cancel</button>
+            </div>
+          `;
+          card.querySelector('.ed-save').onclick = () => {
+            const val = card.querySelector('.ed-title').value.trim();
+            if (val) {
+              t.title = val;
+              editingTaskId = null;
+              persistAllData();
+              renderAll();
+              toast('Task updated!');
+            }
+          };
+          card.querySelector('.ed-cancel').onclick = () => {
+            editingTaskId = null;
+            renderAll();
+          };
+          container.appendChild(card);
+          return;
+        }
+
+        card.innerHTML = `
+          <div class="task-left">
+            <input type="checkbox" ${t.completed ? 'checked' : ''} class="t-chk task-checkbox" />
+            <div style="min-width:0; flex:1;">
+              <div class="badge-row">
+                <span class="tag-pill ${tMeta.badge}">${t.domain}: ${esc(tMeta.label)}</span>
+                <span class="tag-pill sub-neutral">${esc(t.activity)}</span>
+                ${t.priority === 'HIGH' ? `<span class="tag-pill sub-rose">🔥 Priority</span>` : ''}
+                ${t.time ? `<span class="mono" style="font-size:0.7rem; color:var(--primary); font-weight:700;">⏰ ${t.time}</span>` : ''}
+              </div>
+              <div class="task-title">${esc(t.title)}</div>
+            </div>
+          </div>
+
+          <div class="task-actions">
+            <button type="button" class="btn-147 mono ${t.in147 ? 'active' : ''}" title="Save to 1-4-7 Revision Box">
+              ${t.in147 ? '✓ 1-4-7 ON' : '+ 1-4-7'}
+            </button>
+            <button type="button" class="btn-edit mini-icon-btn" title="Edit Task">✏️</button>
+            <button type="button" class="btn-del mini-icon-btn" title="Delete Task">🗑️</button>
+          </div>
+        `;
+
+        card.querySelector('.t-chk').onchange = () => {
+          t.completed = !t.completed;
+          persistAllData();
+          renderAll();
+          if (t.completed) playChime();
+        };
+        card.querySelector('.btn-147').onclick = () => toggleTask147(t.id);
+        card.querySelector('.btn-edit').onclick = () => {
+          editingTaskId = t.id;
+          renderAll();
+        };
+        card.querySelector('.btn-del').onclick = () => {
+          state.tasks = state.tasks.filter(x => x.id !== t.id);
+          persistAllData();
+          renderAll();
+        };
+
+        container.appendChild(card);
+      });
+    }
+
+    function render147Box() {
+      const saved = state.tasks.filter(t => t.in147 && t.revisions);
+      const due = getDueRevisions();
+      document.getElementById('toggle-1421').checked = Boolean(state.extend1421);
+
+      document.getElementById('saved-147-badge').textContent = `${saved.length} Saved`;
+      document.getElementById('due-147-num').textContent = due.length;
+      document.getElementById('all-147-num').textContent = saved.length;
+
+      document.getElementById('tab-147-due').classList.toggle('active', boxTab === 'due');
+      document.getElementById('tab-147-all').classList.toggle('active', boxTab === 'all');
+
+      const listEl = document.getElementById('box-147-list');
+      listEl.innerHTML = '';
+
+      if (boxTab === 'due') {
+        if (due.length === 0) {
+          listEl.innerHTML = `
+            <div class="empty-box">
+              <div style="font-weight:700; color:var(--text-main); margin-bottom:4px;">No 1-4-7 revisions due today!</div>
+              <div>Tap <strong>+ 1-4-7</strong> on any NEET or College task to schedule Day +1, +4, and +7 reminders.</div>
+            </div>
+          `;
+          return;
+        }
+
+        due.forEach(item => {
+          const meta = getSectionMeta(item.domain, item.section);
+          const card = document.createElement('div');
+          card.className = `rev-due-card due-pulse ${item.isOverdue ? 'overdue' : ''}`;
+          card.innerHTML = `
+            <div style="min-width:0;">
+              <div class="badge-row">
+                <span class="tag-pill mono" style="background:${item.isOverdue ? '#e11d48' : '#d97706'}; color:#fff;">
+                  ${item.isOverdue ? 'OVERDUE' : 'DUE'} • ${item.stepLabel}
+                </span>
+                <span class="tag-pill ${meta.badge}">${item.domain}: ${esc(meta.label)}</span>
+              </div>
+              <div style="font-size:0.84rem; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(item.title)}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.35rem; flex-shrink:0;">
+              <button class="rev-snooze-btn btn-soft" style="padding:0.4rem 0.55rem;" title="Snooze to Tomorrow">+1d</button>
+              <button class="rev-done-btn btn-emerald">✓ Revised</button>
+            </div>
+          `;
+          card.querySelector('.rev-snooze-btn').onclick = () => snoozeRevStep(item.taskId, item.stepKey);
+          card.querySelector('.rev-done-btn').onclick = () => toggleRevStep(item.taskId, item.stepKey);
+          listEl.appendChild(card);
+        });
+      } else {
+        if (saved.length === 0) {
+          listEl.innerHTML = `
+            <div class="empty-box">
+              <div style="font-weight:700; color:var(--text-main); margin-bottom:4px;">Your 1-4-7 Box is empty</div>
+              <div>Tap <strong>+ 1-4-7</strong> next to any task to save it here.</div>
+            </div>
+          `;
+          return;
+        }
+
+        saved.forEach(t => {
+          if (!t.revisions.d14) t.revisions.d14 = { date: addDays(t.date, 14), done: false };
+          if (!t.revisions.d21) t.revisions.d21 = { date: addDays(t.date, 21), done: false };
+
+          const meta = getSectionMeta(t.domain, t.section);
+          const steps = [
+            { key: 'd1', label: 'Day +1', info: t.revisions.d1 },
+            { key: 'd4', label: 'Day +4', info: t.revisions.d4 },
+            { key: 'd7', label: 'Day +7', info: t.revisions.d7 }
+          ];
+          if (state.extend1421) {
+            steps.push(
+              { key: 'd14', label: 'Day +14', info: t.revisions.d14 },
+              { key: 'd21', label: 'Day +21', info: t.revisions.d21 }
+            );
+          }
+
+          const doneCount = steps.filter(s => s.info.done).length;
+          const pct = Math.round((doneCount / steps.length) * 100);
+
+          const card = document.createElement('div');
+          card.className = 'rev-master-card';
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
+              <div style="min-width:0;">
+                <div class="badge-row">
+                  <span class="tag-pill ${meta.badge}">${t.domain}: ${esc(meta.label)}</span>
+                  <span class="mono" style="font-size:0.68rem; font-weight:800; color:var(--primary);">${pct}% Mastered</span>
+                </div>
+                <div style="font-size:0.84rem; font-weight:800;">${esc(t.title)}</div>
+              </div>
+              <button class="rm-147 mini-icon-btn" title="Remove from 1-4-7 Box">✕</button>
+            </div>
+            <div class="progress-track" style="height:6px;">
+              <div class="progress-fill" style="width:${pct}%;"></div>
+            </div>
+            <div class="steps-grid ${state.extend1421 ? 'five-cols' : ''}">
+              ${steps.map(st => `
+                <button type="button" data-step="${st.key}" class="step-btn ${st.info.done ? 'done' : ''}">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="mono" style="font-size:0.66rem; font-weight:800;">${st.label}</span>
+                    <span style="font-size:0.72rem;">${st.info.done ? '✅' : '⬜'}</span>
+                  </div>
+                  <div class="mono" style="font-size:0.65rem; color:var(--text-muted); margin-top:3px;">${st.info.date.slice(5)}</div>
+                </button>
+              `).join('')}
+            </div>
+          `;
+          card.querySelector('.rm-147').onclick = () => toggleTask147(t.id);
+          card.querySelectorAll('.step-btn').forEach(b => {
+            b.onclick = () => toggleRevStep(t.id, b.dataset.step);
+          });
+          listEl.appendChild(card);
+        });
+      }
+    }
+
+    // ==========================================
+    // NEET TEST & SCORE ANALYSIS RENDERER
+    // ==========================================
+    function renderNeetTestAnalysis() {
+      document.getElementById('nt-date').value = getTodayStr();
+      const sorted = [...state.neetTests].sort((a, b) => a.date.localeCompare(b.date));
+
+      let peak = 0;
+      let sum = 0;
+      sorted.forEach(t => {
+        const tot = t.phy + t.chem + t.bot + t.zoo;
+        if (tot > peak) peak = tot;
+        sum += tot;
+      });
+
+      document.getElementById('test-peak-score').textContent = `${peak}/720`;
+      document.getElementById('test-avg-score').textContent = sorted.length ? Math.round(sum / sorted.length) : 0;
+
+      const chartBox = document.getElementById('test-chart-box');
+      if (sorted.length === 0) {
+        chartBox.innerHTML = `<p style="font-size:0.76rem; color:var(--text-muted);">Log your NEET mock test scores on the right to see your /720 trajectory chart.</p>`;
+      } else {
+        const w = 600, h = 175, pad = 36;
+        const plotW = w - pad * 2, plotH = h - pad * 2;
+        const pts = sorted.map((t, i) => {
+          const tot = Math.max(0, t.phy + t.chem + t.bot + t.zoo);
+          const x = sorted.length === 1 ? w / 2 : pad + (i / (sorted.length - 1)) * plotW;
+          const y = pad + plotH - (tot / 720) * plotH;
+          return { x, y, tot, name: t.name };
+        });
+        const poly = pts.map(p => `${p.x},${p.y}`).join(' ');
+        chartBox.innerHTML = `
+          <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:100%; overflow:visible;">
+            <line x1="${pad}" y1="${pad}" x2="${w - pad}" y2="${pad}" stroke="rgba(148,163,184,0.3)" stroke-dasharray="3 3" />
+            <text x="${pad - 6}" y="${pad + 3}" fill="#94a3b8" font-size="10" text-anchor="end">720</text>
+            <line x1="${pad}" y1="${pad + plotH / 2}" x2="${w - pad}" y2="${pad + plotH / 2}" stroke="rgba(148,163,184,0.3)" stroke-dasharray="3 3" />
+            <text x="${pad - 6}" y="${pad + plotH / 2 + 3}" fill="#94a3b8" font-size="10" text-anchor="end">360</text>
+            <polyline fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />
+            ${pts.map(p => `
+              <circle cx="${p.x}" cy="${p.y}" r="5" fill="#4f46e5" stroke="#ffffff" stroke-width="2" />
+              <text x="${p.x}" y="${p.y - 10}" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">${p.tot}</text>
+              <text x="${p.x}" y="${h - 4}" fill="#94a3b8" font-size="10" text-anchor="middle">${esc(p.name)}</text>
+            `).join('')}
+          </svg>
+        `;
+      }
+
+      const tbody = document.getElementById('test-history-tbody');
+      tbody.innerHTML = '';
+      [...sorted].reverse().forEach(t => {
+        const tot = t.phy + t.chem + t.bot + t.zoo;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <div style="font-weight:800;">${esc(t.name)}</div>
+            <div class="mono" style="font-size:0.68rem; color:var(--text-muted);">${t.date}</div>
+          </td>
+          <td class="mono" style="font-weight:800; color:var(--primary);">${tot}/720</td>
+          <td class="mono">P:${t.phy} • C:${t.chem} • B:${t.bot} • Z:${t.zoo}</td>
+          <td style="color:var(--text-muted);">${esc(t.note || '—')}</td>
+          <td style="text-align:right;">
+            <button class="del-nt mini-icon-btn">🗑️</button>
+          </td>
+        `;
+        tr.querySelector('.del-nt').onclick = () => {
+          state.neetTests = state.neetTests.filter(x => x.id !== t.id);
+          persistAllData();
+          renderNeetTestAnalysis();
+        };
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ==========================================
+    // MISTAKE NOTEBOOK RENDERER
+    // ==========================================
+    function renderMistakeNotebook() {
+      const grid = document.getElementById('mistake-cards-grid');
+      grid.innerHTML = '';
+
+      if (state.mistakes.length === 0) {
+        grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">No mistake notes saved yet. Add tricky NEET questions or NCERT exceptions above!</div>`;
+        return;
+      }
+
+      state.mistakes.forEach(m => {
+        const meta = getSectionMeta('NEET', m.subject);
+        const card = document.createElement('div');
+        card.className = 'mistake-card';
+        card.innerHTML = `
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+              <span class="tag-pill ${meta.badge}">${esc(meta.label)}</span>
+              <button class="del-mk mini-icon-btn">🗑️</button>
+            </div>
+            <div style="font-size:0.84rem; font-weight:800; color:var(--rose);">Q / Trap: ${esc(m.concept)}</div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--emerald); margin-top:4px;">✓ Fix: ${esc(m.fix)}</div>
+          </div>
+          <button class="push-147-btn btn-soft" style="width:100%; color:var(--primary);">
+            + Send to Today's Plan &amp; 1-4-7 Box
+          </button>
+        `;
+        card.querySelector('.del-mk').onclick = () => {
+          state.mistakes = state.mistakes.filter(x => x.id !== m.id);
+          persistAllData();
+          renderMistakeNotebook();
+        };
+        card.querySelector('.push-147-btn').onclick = () => {
+          const newTask = {
+            id: 't-' + Date.now(),
+            date: getTodayStr(),
+            domain: 'NEET',
+            section: m.subject,
+            activity: 'Mistake Recall',
+            priority: 'HIGH',
+            time: '',
+            title: `${m.concept} → ${m.fix}`,
+            completed: false,
+            in147: false,
+            revisions: null
+          };
+          state.tasks.push(newTask);
+          toggleTask147(newTask.id);
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      renderTopNavigation();
+      renderWorkspaceViews();
+    }
+
+    // ==========================================
+    // BOOTSTRAP & EVENT WIRING
+    // ==========================================
+    function bootstrap() {
+      const themeBtn = document.getElementById('theme-btn');
+      if (localStorage.getItem('acadpulse_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+        themeBtn.textContent = '☀️';
+      }
+      themeBtn.onclick = () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('acadpulse_theme', isDark ? 'dark' : 'light');
+        themeBtn.textContent = isDark ? '☀️' : '🌙';
+      };
+
+      // Domain Switchers
+      document.getElementById('domain-neet-btn').onclick = () => {
+        activeDomain = 'NEET';
+        activeSection = 'PHYSICS';
+        renderAll();
+      };
+      document.getElementById('domain-college-btn').onclick = () => {
+        activeDomain = 'COLLEGE';
+        activeSection = 'MAJOR1';
+        renderAll();
+      };
+
+      // Customize College Course Names
+      const renameModal = document.getElementById('college-rename-modal');
+      document.getElementById('customize-college-btn').onclick = () => {
+        document.getElementById('inp-major1').value = state.collegeNames.MAJOR1;
+        document.getElementById('inp-major2').value = state.collegeNames.MAJOR2;
+        document.getElementById('inp-minor1').value = state.collegeNames.MINOR1;
+        document.getElementById('inp-minor2').value = state.collegeNames.MINOR2;
+        renameModal.classList.remove('hidden');
+      };
+      document.getElementById('close-rename-modal').onclick = () => renameModal.classList.add('hidden');
+      document.getElementById('college-rename-form').onsubmit = e => {
+        e.preventDefault();
+        state.collegeNames = {
+          MAJOR1: document.getElementById('inp-major1').value.trim() || 'Major 1',
+          MAJOR2: document.getElementById('inp-major2').value.trim() || 'Major 2',
+          MINOR1: document.getElementById('inp-minor1').value.trim() || 'Minor 1',
+          MINOR2: document.getElementById('inp-minor2').value.trim() || 'Minor 2'
+        };
+        persistAllData();
+        renameModal.classList.add('hidden');
+        renderAll();
+        toast('College subject labels updated!');
+      };
+
+      // Add Task Form
+      document.getElementById('add-task-form').onsubmit = e => {
+        e.preventDefault();
+        const titleEl = document.getElementById('task-title-input');
+        const title = titleEl.value.trim();
+        if (!title) return;
+
+        const chosenSec = document.getElementById('task-section-select').value;
+        activeSection = chosenSec;
+
+        state.tasks.push({
+          id: 't-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          date: selectedDate,
+          domain: activeDomain,
+          section: chosenSec,
+          activity: document.getElementById('task-activity-select').value,
+          priority: document.getElementById('task-prio-select').value,
+          time: document.getElementById('task-time-input').value,
+          title,
+          completed: false,
+          in147: false,
+          revisions: null
+        });
+
+        titleEl.value = '';
+        persistAllData();
+        renderAll();
+        toast('Task added! Tap "+ 1-4-7" next to it to save into your 1-4-7 Box.');
+      };
+
+      // Scope, Layout & Analysis Toggles
+      document.getElementById('cal-strip-btn').onclick = () => { calLayout = 'strip'; renderDateStrip(); };
+      document.getElementById('cal-month-btn').onclick = () => { calLayout = 'month'; renderDateStrip(); };
+      document.getElementById('neet-target-picker').onchange = e => {
+        if (!e.target.value) return;
+        state.neetExamDate = e.target.value;
+        persistAllData();
+        renderTopNavigation();
+      };
+      document.getElementById('scope-section-btn').onclick = () => { scopeMode = 'SECTION'; renderAll(); };
+      document.getElementById('scope-all-btn').onclick = () => { scopeMode = 'ALL'; renderAll(); };
+      document.getElementById('toggle-analysis-btn').onclick = () => { showAnalysis = !showAnalysis; renderAnalysisDrawer(); };
+
+      // Date Navigation
+      document.getElementById('prev-week-btn').onclick = () => {
+        if (calLayout === 'strip') {
+          anchorDate = addDays(anchorDate, -7);
+          selectedDate = addDays(selectedDate, -7);
+        } else {
+          const d = parseDateStr(anchorDate);
+          d.setMonth(d.getMonth() - 1);
+          anchorDate = formatDateStr(d);
+        }
+        renderAll();
+      };
+      document.getElementById('next-week-btn').onclick = () => {
+        if (calLayout === 'strip') {
+          anchorDate = addDays(anchorDate, 7);
+          selectedDate = addDays(selectedDate, 7);
+        } else {
+          const d = parseDateStr(anchorDate);
+          d.setMonth(d.getMonth() + 1);
+          anchorDate = formatDateStr(d);
+        }
+        renderAll();
+      };
+      document.getElementById('today-btn').onclick = () => {
+        selectedDate = getTodayStr();
+        anchorDate = getTodayStr();
+        renderAll();
+      };
+      document.getElementById('jump-date-input').onchange = e => {
+        if (!e.target.value) return;
+        selectedDate = e.target.value;
+        anchorDate = e.target.value;
+        renderAll();
+      };
+
+      // 1-4-7 Box Tabs & 14-21 Toggle
+      document.getElementById('tab-147-due').onclick = () => { boxTab = 'due'; render147Box(); };
+      document.getElementById('tab-147-all').onclick = () => { boxTab = 'all'; render147Box(); };
+      document.getElementById('toggle-1421').onchange = e => {
+        state.extend1421 = e.target.checked;
+        persistAllData();
+        renderAll();
+      };
+      document.getElementById('jump-147-btn').onclick = () => {
+        boxTab = 'due';
+        render147Box();
+        document.getElementById('box-147-anchor').scrollIntoView({ behavior: 'smooth' });
+      };
+
+      // Popovers (Bell & Backup)
+      const bellPop = document.getElementById('bell-popover');
+      const backupPop = document.getElementById('backup-popover');
+      document.getElementById('bell-btn').onclick = e => {
+        e.stopPropagation();
+        backupPop.classList.add('hidden');
+        bellPop.classList.toggle('hidden');
+      };
+      document.getElementById('backup-btn').onclick = e => {
+        e.stopPropagation();
+        bellPop.classList.add('hidden');
+        backupPop.classList.toggle('hidden');
+      };
+      document.addEventListener('click', () => {
+        bellPop.classList.add('hidden');
+        backupPop.classList.add('hidden');
+      });
+      bellPop.onclick = e => e.stopPropagation();
+      backupPop.onclick = e => e.stopPropagation();
+
+      document.getElementById('notif-perm-btn').onclick = async () => {
+        if (!('Notification' in window)) return;
+        const perm = await Notification.requestPermission();
+        if (perm === 'granted') {
+          toast('Desktop notifications enabled!');
+          new Notification('AcadPulse 1-4-7', { body: 'Reminders for your NEET & College revisions are active.' });
+        }
+      };
+
+      document.getElementById('download-pc-app-btn').onclick = () => {
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'AcadPulse-NEET-College.html';
+        a.click();
+        URL.revokeObjectURL(url);
+        toast('PC App downloaded! Save AcadPulse-NEET-College.html on your Desktop.');
+      };
+
+      document.getElementById('export-json-btn').onclick = () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `AcadPulse-Backup-${getTodayStr()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        toast('Backup downloaded!');
+      };
+
+      document.getElementById('import-json-input').onchange = e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (Array.isArray(parsed.tasks)) {
+              state = { ...state, ...parsed };
+              persistAllData();
+              renderAll();
+              toast('Backup restored!');
+            }
+          } catch (err) {
+            toast('Invalid backup file.');
+          }
+        };
+        r.readAsText(f);
+        e.target.value = '';
+      };
+
+      // NEET Test Score Form
+      document.getElementById('neet-test-form').onsubmit = e => {
+        e.preventDefault();
+        state.neetTests.push({
+          id: 'nt-' + Date.now(),
+          name: document.getElementById('nt-name').value.trim(),
+          date: document.getElementById('nt-date').value,
+          phy: Number(document.getElementById('nt-phy').value),
+          chem: Number(document.getElementById('nt-chem').value),
+          bot: Number(document.getElementById('nt-bot').value),
+          zoo: Number(document.getElementById('nt-zoo').value),
+          note: document.getElementById('nt-note').value.trim()
+        });
+        persistAllData();
+        e.target.reset();
+        renderNeetTestAnalysis();
+        playChime();
+        toast('NEET test score logged & analyzed!');
+      };
+
+      // Mistake Notebook Form
+      document.getElementById('mistake-form').onsubmit = e => {
+        e.preventDefault();
+        state.mistakes.unshift({
+          id: 'mk-' + Date.now(),
+          subject: document.getElementById('mk-subject').value,
+          concept: document.getElementById('mk-concept').value.trim(),
+          fix: document.getElementById('mk-fix').value.trim()
+        });
+        persistAllData();
+        e.target.reset();
+        renderMistakeNotebook();
+        toast('Saved to Mistake Notebook!');
+      };
+
+      // Focus Timer & Stopwatch
+      const paintClock = () => {
+        const total = clockMode === 'timer' ? timerSecs : stopwatchSecs;
+        const h = Math.floor(total / 3600);
+        const m = Math.floor((total % 3600) / 60);
+        const s = total % 60;
+        document.getElementById('clock-display').textContent = (h > 0 || clockMode === 'stopwatch')
+          ? `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+          : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      };
+
+      const renderLaps = () => {
+        const box = document.getElementById('stopwatch-laps-box');
+        if (clockMode !== 'stopwatch' || stopwatchLaps.length === 0) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          return;
+        }
+        box.classList.remove('hidden');
+        box.innerHTML = stopwatchLaps.map((lap, idx) => `
+          <div class="lap-row">
+            <span>Lap ${stopwatchLaps.length - idx}</span>
+            <span style="font-weight:800; color:var(--primary);">${lap}</span>
+          </div>
+        `).join('');
+      };
+
+      const switchClockMode = mode => {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        clockMode = mode;
+
+        document.getElementById('mode-timer-btn').classList.toggle('active', mode === 'timer');
+        document.getElementById('mode-stopwatch-btn').classList.toggle('active', mode === 'stopwatch');
+        document.getElementById('timer-presets-wrap').classList.toggle('hidden', mode !== 'timer');
+        document.getElementById('custom-timer-bar').classList.toggle('hidden', mode !== 'timer');
+        document.getElementById('clock-lap-btn').classList.toggle('hidden', mode !== 'stopwatch');
+
+        document.getElementById('clock-status').textContent = mode === 'timer'
+          ? 'Ready for deep study'
+          : 'Stopwatch • Track study or mock duration';
+        document.getElementById('clock-start-btn').textContent = '▶ Start';
+        paintClock();
+        renderLaps();
+      };
+
+      document.getElementById('mode-timer-btn').onclick = () => switchClockMode('timer');
+      document.getElementById('mode-stopwatch-btn').onclick = () => switchClockMode('stopwatch');
+
+      document.getElementById('apply-custom-timer-btn').onclick = () => {
+        const hrs = Math.max(0, Math.min(12, Number(document.getElementById('custom-hrs-input').value) || 0));
+        const mins = Math.max(0, Math.min(59, Number(document.getElementById('custom-mins-input').value) || 0));
+        const totalMins = hrs * 60 + mins;
+        if (totalMins <= 0) {
+          toast('Enter at least 1 minute for your custom timer.');
+          return;
+        }
+        clearInterval(timerInterval);
+        timerRunning = false;
+        timerBase = totalMins;
+        timerSecs = totalMins * 60;
+        document.querySelectorAll('.timer-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('clock-start-btn').textContent = '▶ Start';
+        document.getElementById('clock-status').textContent = `Custom timer set (${hrs > 0 ? hrs + 'h ' : ''}${mins}m)`;
+        paintClock();
+      };
+
+      document.querySelectorAll('.timer-btn').forEach(btn => {
+        btn.onclick = () => {
+          clearInterval(timerInterval);
+          timerRunning = false;
+          timerBase = Number(btn.dataset.mins);
+          timerSecs = timerBase * 60;
+          paintClock();
+          document.querySelectorAll('.timer-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.getElementById('clock-start-btn').textContent = '▶ Start';
+          document.getElementById('clock-status').textContent = timerBase === 200 ? 'Full 3h 20m NEET Exam Timer' : `${timerBase}m Focus Block`;
+        };
+      });
+
+      document.getElementById('clock-start-btn').onclick = () => {
+        const btn = document.getElementById('clock-start-btn');
+        if (timerRunning) {
+          clearInterval(timerInterval);
+          timerRunning = false;
+          btn.textContent = '▶ Resume';
+          document.getElementById('clock-status').textContent = 'Paused';
+        } else {
+          timerRunning = true;
+          btn.textContent = '⏸ Pause';
+          document.getElementById('clock-status').textContent = clockMode === 'timer' ? 'Countdown running...' : 'Stopwatch running...';
+          timerInterval = setInterval(() => {
+            if (clockMode === 'timer') {
+              if (timerSecs > 0) {
+                timerSecs--;
+                paintClock();
+              } else {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                playChime();
+                toast('Timer complete! Great discipline.');
+                btn.textContent = '▶ Start';
+                document.getElementById('clock-status').textContent = 'Time up!';
+              }
+            } else {
+              stopwatchSecs++;
+              paintClock();
+            }
+          }, 1000);
+        }
+      };
+
+      document.getElementById('clock-lap-btn').onclick = () => {
+        if (clockMode !== 'stopwatch') return;
+        const h = Math.floor(stopwatchSecs / 3600);
+        const m = Math.floor((stopwatchSecs % 3600) / 60);
+        const s = stopwatchSecs % 60;
+        const stamp = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        stopwatchLaps.unshift(stamp);
+        renderLaps();
+      };
+
+      document.getElementById('clock-reset-btn').onclick = () => {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        if (clockMode === 'timer') {
+          timerSecs = timerBase * 60;
+          document.getElementById('clock-status').textContent = 'Ready';
+        } else {
+          stopwatchSecs = 0;
+          stopwatchLaps = [];
+          renderLaps();
+          document.getElementById('clock-status').textContent = 'Stopwatch reset';
+        }
+        paintClock();
+        document.getElementById('clock-start-btn').textContent = '▶ Start';
+      };
+
+      loadAllData();
+      renderAll();
+    }
+
+    window.addEventListener('DOMContentLoaded', bootstrap);
+  </script>
+</body>
+</html>
